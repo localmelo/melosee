@@ -10,32 +10,56 @@
 <header><a class="name" href="./"><img src="icon.png" alt="">melosee</a><nav><a href="start.html">Tutorials</a><a href="how.html">How it works</a><a href="support.html">Support</a><a href="https://github.com/localmelo/melosee">GitHub</a><a href="zh/privacy.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav></header>
 <main id="main">
 <h1>Privacy</h1>
-<p class="lead">melosee stores the short lines your assistants write and the few settings listed here. It has no access to your mail or calendar.</p>
-<p>Last updated: December 23, 2026</p>
-<h2>What is stored on the server</h2>
+<p class="lead">What your assistants write is encrypted as soon as it arrives. No person and no AI reads it. Your phone unlocks it with a key stored on the phone, and shows and counts everything there.</p>
+<p>Last updated: December 24, 2026</p>
+
+<h2>From assistant to phone</h2>
+<ol class="steps">
+<li><strong>An assistant writes a line.</strong> It sends the line together with the key to your board.</li>
+<li><strong>The server encrypts it first.</strong> To tell whether you already know, it compares fingerprints of the email or event IDs, not the content. Then it forgets the key.</li>
+<li><strong>Your phone collects it.</strong> The phone unlocks the line and keeps it. The server then deletes its copy.</li>
+</ol>
+
+<h2>The key</h2>
+<p>Your phone creates the key. It is kept in the phone’s keychain and handed only to the assistants you connect. The server never stores it, so nobody can open what the server has stored, including us. If you lose the phone, nobody can recover your board.</p>
+
+<h2>What this does not cover</h2>
 <ul>
-<li>The lines your assistants write: a short title, what changed, why, the result, and IDs that point to the source, such as an email ID, an event ID or a link.</li>
-<li>The areas of your life, who looks after each, the notes you approved, and one line in which an assistant says what it can look after.</li>
-<li>Which assistants are connected, when each last came by, and roughly how much text it exchanged with melosee in the last seven days.</li>
+<li>Assistants cannot encrypt, so a line is readable in the server’s memory for the moment it takes to encrypt it. This is why we do not call it end-to-end encryption. Someone who secretly changed the server’s program could capture new lines. They still could not open older ones.</li>
+<li>When no ID matches, melosee unlocks the titles from the last seven days for the assistant that asks, with the key that assistant brought. That is how it can recognize the same matter.</li>
+<li>The makers of your assistants, Anthropic, OpenAI, Meta and Google, can see what their own assistant reads and writes. Their privacy policies apply.</li>
+</ul>
+
+<h2>What the server can see</h2>
+<ul>
+<li>Which assistants are connected, when each came by, what it was answered, whether a matter needs your decision, and roughly how much text it exchanged with melosee in the last seven days.</li>
+<li>How many areas you have and which assistant looks after each, but not what the areas are called.</li>
 <li>Your time zone.</li>
 </ul>
-<p>Your account is a random number. There is no name, email address, phone number or password. Assistants are asked to leave out message bodies, codes, passwords, amounts and health details. melosee cannot stop an assistant that writes them anyway.</p>
-<h2>What stays on your iPhone</h2>
-<p>If you turn on the shortcut that records notifications from your assistants, that record is kept only on that iPhone and is never uploaded.</p>
-<h2>What it is used for</h2>
-<p>Only to answer your own assistants and to show the board in your app. There are no ads, no analytics and no sale of data. The server runs no AI, and nothing is used to train one. Requests are not logged. Your network address is used for a moment to limit how often accounts can be created and connected.</p>
-<h2>Who can see it</h2>
-<ul>
-<li>The assistants you connect. Each can read the division and the titles of matters from the last seven days. What an assistant reads is then handled under the privacy policy of its maker: Anthropic, OpenAI, Meta or Google.</li>
-<li>Cloudflare, which hosts the server and encrypts its storage.</li>
-<li>The person who runs melosee could read stored lines, because they are not end-to-end encrypted.</li>
-</ul>
+<p>Your account is a random number. There is no name, email address, phone number or password. Requests are not logged. Your network address is used for a moment to limit how often accounts can be created and connected. Cloudflare hosts the server.</p>
+
 <h2>How long it is kept</h2>
-<p>Lines stay until the board is deleted. Sample boards are deleted after 30 days. When you remove an assistant in the app, its access ends at once and the lines it wrote stay on your board.</p>
+<div class="wide"><table>
+<tbody>
+<tr><th>Lines waiting for your phone</th><td>Until your phone has collected them, and never longer than 30 days.</td></tr>
+<tr><th>Titles</th><td>Seven days, encrypted, so that assistants can compare.</td></tr>
+<tr><th>Fingerprints of IDs</th><td>30 days after the matter last changed.</td></tr>
+<tr><th>Areas, notes and what each assistant said it can do</th><td>Encrypted, until you change them or remove the assistant.</td></tr>
+<tr><th>Sample boards</th><td>30 days.</td></tr>
+</tbody>
+</table></div>
+<p>Cloudflare can restore earlier states of the database for up to 30 days, so deleted data is gone for good after that.</p>
+
+<h2>What stays on your iPhone</h2>
+<p>The full history of what your assistants wrote. If you turn on the shortcut that records notifications from your assistants, that record too. Neither is uploaded.</p>
+
+<h2>What it is used for</h2>
+<p>Only to answer your own assistants and to show the board in your app. There are no ads, no analytics and no sale of data, and nothing is used to train AI.</p>
+
 <h2>Children</h2>
 <p>melosee is not meant for children under 13.</p>
 <h2>Contact</h2>
-<p>Questions and requests to delete a board: see <a href="support.html">Support</a>.</p>
+<p>See <a href="support.html">Support</a>.</p>
 </main>
 <footer><p><a href="privacy.html">Privacy</a></p><p>melosee is an independent project. It is not made or endorsed by Anthropic, OpenAI, Meta or Google.</p></footer>
 </html>
