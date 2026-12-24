@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; --ink: light-dark(#1a2423, #e9efee); --soft: light-dark(#5c6b69, #9fb0ad); --tint: light-dark(#1b6b66, #66c7bb); --line: light-dark(#dfe6e4, #2b3634); --ground: light-dark(#fff, #101615); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.65 system-ui, "PingFang SC", sans-serif; }
+header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.5rem; }
+header { display: flex; align-items: center; gap: .7rem; padding-block: 1.5rem; }
+header img { width: 32px; height: 32px; border-radius: 8px; }
+header a { color: inherit; text-decoration: none; }
+header .name { font-weight: 650; margin-right: auto; }
+header nav { display: flex; gap: 1.2rem; color: var(--soft); }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.2; letter-spacing: -.015em; margin: 3rem 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 2.4rem 0 .4rem; }
+p, ul, ol, dl { margin: .4rem 0 1rem; } ul, ol { padding-left: 1.3rem; } li { margin: .35rem 0; }
+.lead { font-size: 1.15rem; color: var(--soft); }
+.jump { color: var(--soft); font-size: .95rem; }
+a { color: var(--tint); } a:focus-visible { outline: 3px solid var(--tint); outline-offset: 3px; border-radius: 4px; }
+dt { font-weight: 600; margin-top: .9rem; } dt code { color: var(--tint); font-size: 1rem; } dd { margin: 0; }
+section + section { margin-top: 5rem; border-top: 1px solid var(--line); }
+footer { padding-block: 4rem 3rem; color: var(--soft); font-size: .95rem; }
