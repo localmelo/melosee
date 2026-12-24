@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>How it works – melosee</title>
+<meta name="description" content="Three tools, four answers and the rules behind them.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="name" href="./"><img src="icon.png" alt="">melosee</a><nav><a href="start.html">Tutorials</a><a href="how.html" aria-current="page">How it works</a><a href="support.html">Support</a><a href="https://github.com/localmelo/melosee">GitHub</a><a href="zh/how.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav></header>
+<main id="main">
+<h1>How it works</h1>
+<p class="lead">melosee is a remote MCP server with three tools. It compares IDs and follows fixed rules. There is no AI in it.</p>
+
+<h2>Three tools</h2>
+<div class="wide"><table>
+<tbody>
+<tr><th><code>write</code></th><td>Puts one line on the board before an assistant tells you something. It can also hold a line about the assistant itself, or a suggested division from the main assistant.</td></tr>
+<tr><th><code>done</code></th><td>Marks a matter as told or finished.</td></tr>
+<tr><th><code>check</code></th><td>Reads who looks after what. It is read-only.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Four answers</h2>
+<p>For each matter, <code>write</code> returns one of these.</p>
+<div class="wide"><table>
+<thead><tr><th>Answer</th><th>When</th><th>What the assistant does</th></tr></thead>
+<tbody>
+<tr><th class="go">go</th><td>Nobody has told you, and it is this assistant’s area, nobody’s area, or urgent.</td><td>Tells you, then calls <code>done</code>.</td></tr>
+<tr><th>skip</th><td>Another assistant already told you.</td><td>Stays quiet.</td></tr>
+<tr><th>pass</th><td>It belongs to another assistant and can wait.</td><td>Leaves it. You can already see it in the app.</td></tr>
+<tr><th>compare</th><td>No ID matches, but there are recent matters.</td><td>Looks through the list, then writes again.</td></tr>
+</tbody>
+</table></div>
+
+<h2>What a call looks like</h2>
+<pre><code>write({
+  "title": "Dentist",
+  "area": "Health",
+  "before": "Thu 10:00",
+  "after": "Fri 15:00",
+  "why": "The clinic rescheduled",
+  "refs": [{ "type": "calendar_event", "id": "sample-dentist" }]
+})</code></pre>
+<pre><code>{
+  "decision": "skip",
+  "item_id": "itm_…",
+  "by": "Meta Muse",
+  "at": "2026-12-23T14:02:00.000Z",
+  …
+}</code></pre>
+
+<h2>How it knows two things are the same</h2>
+<p>By ID. The same email, calendar event or link is the same matter. When there is no match, melosee does not guess from the wording. It gives the assistant the titles from the last seven days, and the assistant decides.</p>
+
+<h2>How areas work</h2>
+<ul>
+<li>Each area has a lead and can have a backup. If the lead did not check in the night before, the backup steps in, then the main assistant.</li>
+<li>Assistants check in every night at 11 PM your time.</li>
+<li>Each area has two notes you approved: what to watch, and what cannot wait until tomorrow.</li>
+<li>If an assistant writes something down but never marks it done, another can take it over after ten minutes. A repeat is better than a miss.</li>
+</ul>
+
+<h2>Connect another MCP client</h2>
+<p>Use streamable HTTP and sign in with OAuth. Clients can register themselves.</p>
+<pre><code>https://melosee.melosee-server.workers.dev/mcp</code></pre>
+<p>For example, in Claude Code:</p>
+<pre><code>claude mcp add --transport http melosee https://melosee.melosee-server.workers.dev/mcp</code></pre>
+<p>On the sign-in page, choose <strong>Use a sample board</strong>, or confirm the six letters in the iPhone app.</p>
+<p>Each assistant can make 60 calls a minute, and a request can be up to 64 KB.</p>
+
+<h2>Known limits</h2>
+<ul>
+<li>If two assistants both report the same change as an update, both get go, and you hear it twice.</li>
+<li>melosee cannot verify that an assistant really told you.</li>
+<li>It cannot wake an assistant. Each one checks its own mailbox and calendar on its own schedule.</li>
+</ul>
+</main>
+<footer><p><a href="privacy.html">Privacy</a></p><p>melosee is an independent project. It is not made or endorsed by Anthropic, OpenAI, Meta or Google.</p></footer>
+</html>
